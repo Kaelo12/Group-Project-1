@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, FastAPI, status, Response
+﻿from fastapi import APIRouter, Depends, FastAPI, status, Response
 from sqlalchemy.orm import Session
 from ..controllers import order_details as controller
 from ..schemas import order_details as schema
@@ -25,6 +25,7 @@ def read_one(item_id: int, db: Session = Depends(get_db)):
     return controller.read_one(db, item_id=item_id)
 
 
+@router.patch("/{item_id}", response_model=schema.OrderDetail)
 @router.put("/{item_id}", response_model=schema.OrderDetail)
 def update(item_id: int, request: schema.OrderDetailUpdate, db: Session = Depends(get_db)):
     return controller.update(db=db, request=request, item_id=item_id)
@@ -33,3 +34,4 @@ def update(item_id: int, request: schema.OrderDetailUpdate, db: Session = Depend
 @router.delete("/{item_id}")
 def delete(item_id: int, db: Session = Depends(get_db)):
     return controller.delete(db=db, item_id=item_id)
+
